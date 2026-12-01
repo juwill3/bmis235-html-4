@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Math Practice Quiz</title>
+
+<style>
+body {
+    background-color: #17121f;
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    padding: 30px;
+}
+
+h1 {
+    color: #d8b4fe;
+}
+
+.quiz {
+    background-color: #30213f;
+    padding: 30px;
+    border-radius: 20px;
+    max-width: 600px;
+    margin: auto;
+}
+
+button {
+    background-color: #d8b4fe;
+    color: black;
+    border: none;
+    border-radius: 10px;
+    padding: 12px;
+    margin: 8px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+button:disabled {
+    opacity: 0.65;
+    cursor: default;
+}
+
+a {
+    color: #d8b4fe;
+}
+</style>
+</head>
+
+<body>
+
+<h1>💜 MATH 114 Practice Quiz 💜</h1>
+<p>Test your knowledge and build your confidence!</p>
+
+<div class="quiz">
+
+<p id="score">Score: 0 / 5</p>
+
+<h2 id="question"></h2>
+
+<div id="choices"></div>
+
+<p id="feedback"></p>
+
+<button id="next" onclick="nextQuestion()" disabled>
+    Next Question
+</button>
+
+</div>
+
+<p><a href="index.html">Back to Home</a></p>
+
+<script>
+const questions = [
+    {
+        question: "Find the slope between (1, 2) and (3, 6).",
+        choices: ["1", "2", "4", "-2"],
+        answer: 1,
+        explanation: "(6 - 2) / (3 - 1) = 2"
+    },
+    {
+        question: "If f(x) = x² - 3x + 5, find f(2).",
+        choices: ["3", "5", "7", "9"],
+        answer: 0,
+        explanation: "4 - 6 + 5 = 3"
+    },
+    {
+        question: "Revenue is $500 and cost is $300. Find profit.",
+        choices: ["$800", "$300", "$200", "$500"],
+        answer: 2,
+        explanation: "500 - 300 = 200"
+    },
+    {
+        question: "What is log base 2 of 8?",
+        choices: ["2", "4", "8", "3"],
+        answer: 3,
+        explanation: "2 to the power of 3 equals 8"
+    },
+    {
+        question: "Solve 3x + 6 = 15.",
+        choices: ["2", "3", "5", "7"],
+        answer: 1,
+        explanation: "3x = 9, so x = 3"
+    }
+];
+
+let current = 0;
+let score = 0;
+
+function showQuestion() {
+    const q = questions[current];
+
+    document.getElementById("question").textContent =
+        q.question;
+
+    document.getElementById("feedback").textContent = "";
+    document.getElementById("next").disabled = true;
+
+    const choices = document.getElementById("choices");
+    choices.innerHTML = "";
+
+    q.choices.forEach((choice, index) => {
+        const button = document.createElement("button");
+        button.textContent = choice;
+        button.onclick = () => checkAnswer(index);
+        choices.appendChild(button);
+    });
+}
+
+function checkAnswer(index) {
+    const q = questions[current];
+    const feedback = document.getElementById("feedback");
+
+    if (index === q.answer) {
+        score++;
+        feedback.textContent = "Correct! " + q.explanation;
+        feedback.style.color = "#86efac";
+    } else {
+        feedback.textContent =
+            "Keep practicing! " + q.explanation;
+        feedback.style.color = "#fda4af";
+    }
+
+    document.getElementById("score").textContent =
+        "Score: " + score + " / 5";
+
+    document.querySelectorAll("#choices button")
+        .forEach(button => button.disabled = true);
+
+    document.getElementById("next").disabled = false;
+}
+
+function nextQuestion() {
+    current++;
+
+    if (current < questions.length) {
+        showQuestion();
+    } else {
+        document.getElementById("question").textContent =
+            "Quiz Complete! You scored " + score + " out of 5!";
+
+        document.getElementById("choices").innerHTML = "";
+        document.getElementById("feedback").textContent =
+            "Great job practicing!";
+
+        const next = document.getElementById("next");
+        next.textContent = "Try Again";
+        next.onclick = () => location.reload();
+    }
+}
+
+showQuestion();
+</script>
+
+</body>
+</html>
