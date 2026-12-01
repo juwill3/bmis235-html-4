@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Math Flashcards</title>
+
+<style>
+body {
+    background-color: #17121f;
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    padding: 30px;
+}
+
+h1 {
+    color: #d8b4fe;
+}
+
+.card {
+    background-color: #30213f;
+    padding: 50px 20px;
+    border-radius: 20px;
+    max-width: 600px;
+    margin: 25px auto;
+    border: 2px solid #a855f7;
+    font-size: 24px;
+}
+
+button {
+    background-color: #d8b4fe;
+    color: black;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 10px;
+    margin: 5px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+a {
+    color: #d8b4fe;
+}
+</style>
+</head>
+
+<body>
+
+<h1>✨ MATH 114 Flashcards ✨</h1>
+
+<p>Study smarter, one card at a time!</p>
+
+<p id="progress">Card 1 of 8</p>
+
+<div class="card" id="flashcard">
+    What is the slope formula?
+</div>
+
+<button onclick="flipCard()">Reveal Answer</button>
+<button onclick="nextCard()">Next Card</button>
+<button onclick="previousCard()">Previous Card</button>
+
+<p><a href="index.html">Back to Home</a></p>
+
+<script>
+const cards = [
+    ["What is the slope formula?",
+     "m = (y2 - y1) / (x2 - x1)"],
+
+    ["What is slope-intercept form?",
+     "y = mx + b"],
+
+    ["What is the domain?",
+     "All possible x-values"],
+
+    ["What is the range?",
+     "All possible y-values"],
+
+    ["How do you calculate profit?",
+     "Profit = Revenue - Cost"],
+
+    ["When does a business break even?",
+     "When revenue equals cost"],
+
+    ["When are supply and demand in equilibrium?",
+     "When supply equals demand"],
+
+    ["What is the product rule for exponents?",
+     "When multiplying powers with the same base, add the exponents"]
+];
+
+let current = 0;
+let showingAnswer = false;
+
+function flipCard() {
+    showingAnswer = !showingAnswer;
+    document.getElementById("flashcard").textContent =
+        cards[current][showingAnswer ? 1 : 0];
+}
+
+function updateCard() {
+    showingAnswer = false;
+    document.getElementById("flashcard").textContent =
+        cards[current][0];
+
+    document.getElementById("progress").textContent =
+        "Card " + (current + 1) + " of " + cards.length;
+}
+
+function nextCard() {
+    current = (current + 1) % cards.length;
+    updateCard();
+}
+
+function previousCard() {
+    current = (current + cards.length - 1) % cards.length;
+    updateCard();
+}
+</script>
+
+</body>
+</html>
